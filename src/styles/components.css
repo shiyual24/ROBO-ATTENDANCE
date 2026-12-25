@@ -5,9 +5,9 @@
 /* Cards */
 .card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
   box-shadow: var(--shadow-sm);
   transition:
     background-color var(--dur-theme) var(--ease-standard),
@@ -15,7 +15,7 @@
 }
 
 .card-compact {
-  padding: var(--space-4);
+  padding: var(--card-padding-compact);
 }
 
 .card-header {
@@ -134,8 +134,8 @@
 }
 
 .stat-value {
-  font-size: 1.65rem;
-  font-weight: 600;
+  font-size: var(--font-size-stat);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary);
@@ -167,12 +167,12 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
+  height: var(--btn-height);
+  padding: 0 var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  border: var(--border-width) solid transparent;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
   white-space: nowrap;
   transition:
@@ -187,16 +187,16 @@
 }
 
 .btn-sm {
-  height: 32px;
-  padding: 0 10px;
-  font-size: 0.8125rem;
-  border-radius: var(--radius-sm);
+  height: var(--btn-height-sm);
+  padding: 0 var(--btn-padding-x-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--btn-radius-sm);
 }
 
 .btn-lg {
-  height: 44px;
-  padding: 0 20px;
-  font-size: 0.9375rem;
+  height: var(--btn-height-lg);
+  padding: 0 var(--btn-padding-x-lg);
+  font-size: var(--font-size-body);
 }
 
 .btn-icon {
@@ -329,30 +329,30 @@
 
 /* Avatars */
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
   border-radius: var(--radius-full);
   background-color: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid var(--accent-soft-strong);
+  border: var(--border-width) solid var(--accent-soft-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   flex-shrink: 0;
   user-select: none;
 }
 
 .avatar-sm {
-  width: 30px;
-  height: 30px;
+  width: var(--avatar-size-sm);
+  height: var(--avatar-size-sm);
   font-size: 0.72rem;
 }
 
 .avatar-lg {
-  width: 52px;
-  height: 52px;
+  width: var(--avatar-size-lg);
+  height: var(--avatar-size-lg);
   font-size: 1.05rem;
 }
 
@@ -382,14 +382,14 @@
 .input,
 .select,
 .textarea {
-  height: 38px;
+  height: var(--input-height);
   width: 100%;
-  padding: 0 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  padding: 0 var(--input-padding-x);
+  border-radius: var(--input-radius);
+  border: var(--border-width) solid var(--border-strong);
   background-color: var(--bg-input);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: var(--font-size-md);
   transition:
     border-color var(--dur-fast) var(--ease-standard),
     box-shadow var(--dur-fast) var(--ease-standard),
@@ -398,8 +398,8 @@
 
 .textarea {
   height: auto;
-  min-height: 84px;
-  padding: 10px 12px;
+  min-height: var(--textarea-min-height);
+  padding: 10px var(--input-padding-x);
   resize: vertical;
 }
 
@@ -661,7 +661,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  z-index: 60;
+  z-index: var(--z-popover);
   animation: scaleFadeIn var(--dur-fast) var(--ease-standard);
 }
 
@@ -726,26 +726,26 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  z-index: 80;
+  z-index: var(--z-modal);
   animation: fadeIn var(--dur-fast) var(--ease-standard);
 }
 
 .modal-panel {
   width: 100%;
-  max-width: 520px;
+  max-width: var(--modal-max-width);
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--card-radius);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   animation: scaleFadeIn var(--dur-base) var(--ease-standard);
 }
 
 .modal-panel.is-wide {
-  max-width: 640px;
+  max-width: var(--modal-max-width-wide);
 }
 
 .modal-header {
@@ -784,7 +784,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  z-index: 100;
+  z-index: var(--z-toast);
   max-width: min(380px, calc(100vw - 32px));
   pointer-events: none;
 }

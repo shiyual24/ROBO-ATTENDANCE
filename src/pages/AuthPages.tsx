@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -45,6 +45,15 @@ export const AuthPages: React.FC = () => {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   // Register form state
   const [regName, setRegName] = useState('');
@@ -74,8 +83,12 @@ export const AuthPages: React.FC = () => {
       setLoginError('Please enter both your email and password.');
       return;
     }
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
     setSubmitting(true);
-    window.setTimeout(() => {
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       const result = login(loginEmail, loginPassword);
       setSubmitting(false);
       if (!result.ok) {
@@ -117,8 +130,12 @@ export const AuthPages: React.FC = () => {
       return;
     }
 
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
     setSubmitting(true);
-    window.setTimeout(() => {
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       const result = register({
         name: regName,
         email: regEmail,

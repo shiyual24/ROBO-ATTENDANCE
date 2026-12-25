@@ -1,0 +1,125 @@
+/* ==========================================================================
+   ROBOTICS CLUB ATTENDANCE — CENTRALIZED DESIGN TOKENS
+   --------------------------------------------------------------------------
+   Edit values in THIS file to manually tune fonts, sizes, dimensions,
+   spacing, radii, layout widths, shadows, and animations across the app.
+   Colour palettes live in: src/styles/themes.css
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. FONT FAMILIES
+     ------------------------------------------------------------------------ */
+  /* Primary UI font stack used across headings, body text, and controls */
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  /* Monospace font used for config snippets or code references */
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY SCALE
+     Change these variables to resize headings, body text, labels, and KPIs
+     ------------------------------------------------------------------------ */
+  --font-size-root: 16px;          /* Base browser rem reference */
+  --font-size-xs: 0.75rem;         /* Badges, table headers, eyebrows (12px) */
+  --font-size-sm: 0.8125rem;       /* Hints, subtitles, small buttons (13px) */
+  --font-size-md: 0.875rem;        /* Buttons, inputs, table cells (14px) */
+  --font-size-body: 0.9375rem;     /* Default body text (15px) */
+  --font-size-h3: 0.96875rem;      /* Small card titles / modal subsections */
+  --font-size-h2: 1.125rem;        /* Section & card headings (18px) */
+  --font-size-h1: 1.5rem;          /* Page titles (24px) */
+  --font-size-h1-mobile: 1.32rem;  /* Page titles on phones (<= 600px) */
+  --font-size-stat: 1.65rem;       /* Dashboard KPI stat numbers */
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line heights */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.35;
+  --line-height-body: 1.5;
+
+  /* ------------------------------------------------------------------------
+     3. SPACING & PADDING SCALE
+     Controls gaps, container padding, and breathing room between elements
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Card internal padding */
+  --card-padding: var(--space-5);
+  --card-padding-compact: var(--space-4);
+  --card-padding-mobile: var(--space-4);
+
+  /* ------------------------------------------------------------------------
+     4. COMPONENT DIMENSIONS
+     Controls button heights, input heights, icon boxes, and modal widths
+     ------------------------------------------------------------------------ */
+  --btn-height-sm: 32px;           /* Small table/toolbar buttons */
+  --btn-height: 38px;              /* Standard buttons */
+  --btn-height-lg: 44px;           /* Primary CTA / Auth submit buttons */
+  --btn-padding-x-sm: 10px;
+  --btn-padding-x: 14px;
+  --btn-padding-x-lg: 20px;
+
+  --input-height: 38px;            /* Text inputs, selects, date pickers */
+  --input-padding-x: 12px;         /* Horizontal padding inside inputs */
+  --textarea-min-height: 84px;     /* Minimum height for note textareas */
+
+  --avatar-size-sm: 30px;          /* Table row & sidebar user avatars */
+  --avatar-size: 36px;             /* Standard avatar */
+  --avatar-size-lg: 52px;          /* Account / profile modal avatar */
+
+  /* ------------------------------------------------------------------------
+     5. BORDER RADIUS & BORDER WIDTHS
+     ------------------------------------------------------------------------ */
+  --border-width: 1px;             /* Standard hairline border width */
+  --radius-sm: 6px;                /* Small buttons, swatches, dropdown items */
+  --radius-md: 10px;               /* Buttons, inputs, sub-cards, popovers */
+  --radius-lg: 14px;               /* Main cards and modals */
+  --radius-full: 9999px;           /* Pills, badges, avatars, switches */
+
+  /* Semantic aliases for quick customization */
+  --card-radius: var(--radius-lg);
+  --btn-radius: var(--radius-md);
+  --btn-radius-sm: var(--radius-sm);
+  --input-radius: var(--radius-md);
+
+  /* ------------------------------------------------------------------------
+     6. APPLICATION LAYOUT DIMENSIONS
+     ------------------------------------------------------------------------ */
+  --sidebar-width: 248px;          /* Persistent desktop sidebar width */
+  --mobile-header-height: 60px;    /* Compact mobile top bar height */
+  --content-max-width: 1340px;     /* Max width of main dashboard canvas */
+  --modal-max-width: 520px;        /* Standard modal dialog width */
+  --modal-max-width-wide: 640px;   /* Wide modal (Audit / Mother Sheet) */
+
+  /* ------------------------------------------------------------------------
+     7. Z-INDEX LAYERING
+     ------------------------------------------------------------------------ */
+  --z-mobile-header: 30;
+  --z-backdrop: 35;
+  --z-sidebar: 40;
+  --z-popover: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* ------------------------------------------------------------------------
+     8. MOTION & TRANSITIONS
+     Automatically reduced when prefers-reduced-motion: reduce is active
+     ------------------------------------------------------------------------ */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;               /* Hover, press, dropdown transitions */
+  --dur-base: 220ms;               /* Drawer slide, modal, page enter */
+  --dur-theme: 240ms;              /* Light/Dark theme cross-fade */
+}

@@ -181,7 +181,9 @@ export const MarkAttendancePage: React.FC = () => {
         <div className="dev-notice">
           <Info size={15} />
           <span>
-            <strong>{syncStatus.label}:</strong> {syncStatus.description}
+            <strong>{syncStatus.label}:</strong> Server-side geofence validation and
+            Mother Spreadsheet writes await backend integration. Location checks on this
+            screen run in frontend preview mode only.
           </span>
         </div>
       )}

@@ -1,7 +1,13 @@
 /**
  * Backend API client scaffold.
- * No secrets, Google credentials, or service-account keys are ever stored in frontend code.
- * Set VITE_API_BASE_URL when connecting the Node/Express/FastAPI backend.
+ * Future target architecture:
+ *   - Supabase Authentication
+ *   - PostgreSQL database (users, roles, config, audit logs)
+ *   - Secure server-side geofence verification
+ *   - Google Sheets API for the permanent Mother Spreadsheet
+ *
+ * No secrets, Google credentials, or service-account keys are ever stored here.
+ * Set VITE_API_BASE_URL when connecting the backend service.
  */
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
 
