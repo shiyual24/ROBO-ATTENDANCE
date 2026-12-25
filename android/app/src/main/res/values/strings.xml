@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Robotics Club Attendance</string>
+    <string name="title_activity_main">Robotics Club Attendance</string>
+    <string name="package_name">edu.robotics.attendance</string>
+    <string name="custom_url_scheme">edu.robotics.attendance</string>
+</resources>

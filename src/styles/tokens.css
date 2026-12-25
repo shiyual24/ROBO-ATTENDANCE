@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Robotics Club Attendance Management System — Design Tokens
+   Light: warm beige + crimson/burgundy
+   Dark:  matte charcoal + light teal
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Layout dimensions */
+  --sidebar-width: 248px;
+  --mobile-header-height: 60px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-theme: 240ms;
+}
+
+/* Light Theme — Warm Beige & Crimson Burgundy */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #f4ede2;
+  --bg-secondary: #ece3d5;
+  --bg-card: #fbf8f3;
+  --bg-card-muted: #f0e8dc;
+  --bg-hover: #e8ded0;
+  --bg-input: #fdfbf8;
+
+  --accent: #8b1e2e;
+  --accent-hover: #6f1523;
+  --accent-active: #5c101c;
+  --accent-contrast: #fbf8f3;
+  --accent-soft: rgba(139, 30, 46, 0.1);
+  --accent-soft-strong: rgba(139, 30, 46, 0.17);
+  --accent-ring: rgba(139, 30, 46, 0.28);
+
+  --text-primary: #231f20;
+  --text-secondary: #524a45;
+  --text-muted: #756b64;
+
+  --border: #dcd2c4;
+  --border-strong: #c5b8a6;
+
+  --backdrop: rgba(35, 31, 32, 0.38);
+
+  --shadow-sm: 0 1px 2px rgba(35, 31, 32, 0.05);
+  --shadow-md: 0 4px 14px rgba(35, 31, 32, 0.08);
+  --shadow-lg: 0 14px 36px rgba(35, 31, 32, 0.14);
+
+  /* Semantic Status Colors */
+  --status-on-solid: #ffffff;
+
+  --status-present: #25633b;
+  --status-present-bg: rgba(37, 99, 59, 0.11);
+  --status-present-border: rgba(37, 99, 59, 0.26);
+
+  --status-absent: #9c2430;
+  --status-absent-bg: rgba(156, 36, 48, 0.1);
+  --status-absent-border: rgba(156, 36, 48, 0.26);
+
+  --status-leave: #946212;
+  --status-leave-bg: rgba(148, 98, 18, 0.12);
+  --status-leave-border: rgba(148, 98, 18, 0.28);
+
+  --status-pending: #6e5236;
+  --status-pending-bg: rgba(110, 82, 54, 0.12);
+  --status-pending-border: rgba(110, 82, 54, 0.26);
+
+  --status-neutral: #5f5954;
+  --status-neutral-bg: rgba(95, 89, 84, 0.11);
+  --status-neutral-border: rgba(95, 89, 84, 0.24);
+
+  --chart-grid: rgba(90, 78, 66, 0.14);
+  --chart-line: #8b1e2e;
+  --chart-fill-top: rgba(139, 30, 46, 0.18);
+  --chart-fill-bottom: rgba(139, 30, 46, 0.01);
+}
+
+/* Dark Theme — Matte Charcoal & Light Teal */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #121414;
+  --bg-secondary: #161a1a;
+  --bg-card: #1b2020;
+  --bg-card-muted: #212727;
+  --bg-hover: #262e2e;
+  --bg-input: #171c1c;
+
+  --accent: #5ec4bc;
+  --accent-hover: #76d3cb;
+  --accent-active: #47aba3;
+  --accent-contrast: #0d1918;
+  --accent-soft: rgba(94, 196, 188, 0.13);
+  --accent-soft-strong: rgba(94, 196, 188, 0.22);
+  --accent-ring: rgba(94, 196, 188, 0.34);
+
+  --text-primary: #e9ecec;
+  --text-secondary: #b4bdbd;
+  --text-muted: #849090;
+
+  --border: #2a3232;
+  --border-strong: #3a4444;
+
+  --backdrop: rgba(0, 0, 0, 0.62);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.56);
+
+  /* Semantic Status Colors */
+  --status-on-solid: #0f1414;
+
+  --status-present: #6ad090;
+  --status-present-bg: rgba(106, 208, 144, 0.13);
+  --status-present-border: rgba(106, 208, 144, 0.28);
+
+  --status-absent: #ec8077;
+  --status-absent-bg: rgba(236, 128, 119, 0.13);
+  --status-absent-border: rgba(236, 128, 119, 0.28);
+
+  --status-leave: #e5ba63;
+  --status-leave-bg: rgba(229, 186, 99, 0.13);
+  --status-leave-border: rgba(229, 186, 99, 0.28);
+
+  --status-pending: #d3b288;
+  --status-pending-bg: rgba(211, 178, 136, 0.13);
+  --status-pending-border: rgba(211, 178, 136, 0.28);
+
+  --status-neutral: #98a2a2;
+  --status-neutral-bg: rgba(152, 162, 162, 0.12);
+  --status-neutral-border: rgba(152, 162, 162, 0.26);
+
+  --chart-grid: rgba(180, 195, 195, 0.11);
+  --chart-line: #5ec4bc;
+  --chart-fill-top: rgba(94, 196, 188, 0.2);
+  --chart-fill-bottom: rgba(94, 196, 188, 0.01);
+}
