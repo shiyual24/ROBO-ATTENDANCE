@@ -10,8 +10,10 @@ name: Sync Google Sheets (DEV)
 #   repository's default branch.
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  # Temporarily disabled for January inactivity period to prevent unnecessary
+  # scheduled pings/failed runs. Re-enable by uncommenting these two lines.
+  # schedule:
+  #   - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions: {}
