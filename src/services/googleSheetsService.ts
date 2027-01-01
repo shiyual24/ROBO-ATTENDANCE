@@ -7,6 +7,7 @@ import type {
 } from '../types/models.ts';
 import { buildGoogleSheetRows } from '../utils/attendanceLogic.ts';
 import { apiRequest, isBackendConfigured } from './apiClient.ts';
+import { isSupabaseConfigured } from './supabaseClient.ts';
 
 export type SheetsIntegrationMode = 'backend_api' | 'local_preview';
 
@@ -22,12 +23,12 @@ export function getMotherSpreadsheetUrl(): string {
 }
 
 export function getSheetsIntegrationStatus(): SheetsSyncStatus {
-  if (isBackendConfigured()) {
+  if (isSupabaseConfigured() || isBackendConfigured()) {
     return {
       mode: 'backend_api',
-      label: 'Backend API Configured',
+      label: 'Supabase Backend Connected',
       description:
-        'Attendance records sync through the backend to the permanent Mother Spreadsheet (attendance-only).',
+        'Attendance records are stored in PostgreSQL and synced to the permanent Mother Spreadsheet through the bound Google Apps Script CAS endpoint.',
     };
   }
   return {

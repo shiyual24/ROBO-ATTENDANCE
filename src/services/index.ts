@@ -14,3 +14,4 @@ export {
   getSheetsIntegrationStatus,
 } from './googleSheetsService.ts';
 export { getSingleShotLocation } from './locationService.ts';
+export { isSupabaseConfigured, supabase } from './supabaseClient.ts';

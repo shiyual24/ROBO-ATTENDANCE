@@ -124,8 +124,8 @@ export const ClubPeoplePage: React.FC = () => {
     );
   }, [selectedMember, records, attendanceConfig.trackingStartDate, todayIso]);
 
-  const handleApprove = (member: MemberAccount, asAdmin: boolean) => {
-    const res = approvePendingAccount(member.id, asAdmin);
+  const handleApprove = async (member: MemberAccount, asAdmin: boolean) => {
+    const res = await approvePendingAccount(member.id, asAdmin);
     showToast({
       type: res.ok ? 'success' : 'error',
       title: res.ok ? 'Account approved' : 'Action failed',
@@ -133,15 +133,15 @@ export const ClubPeoplePage: React.FC = () => {
     });
   };
 
-  const executeConfirmedAction = () => {
+  const executeConfirmedAction = async () => {
     if (!confirmAction) return;
     const { type, member } = confirmAction;
     let res = { ok: false, message: '' };
-    if (type === 'promote') res = promoteMemberToAdmin(member.id);
-    else if (type === 'deactivate') res = deactivateAccount(member.id);
-    else if (type === 'archive') res = archiveAccount(member.id);
-    else if (type === 'decline') res = declinePendingAccount(member.id);
-    else if (type === 'reactivate') res = reactivateAccount(member.id);
+    if (type === 'promote') res = await promoteMemberToAdmin(member.id);
+    else if (type === 'deactivate') res = await deactivateAccount(member.id);
+    else if (type === 'archive') res = await archiveAccount(member.id);
+    else if (type === 'decline') res = await declinePendingAccount(member.id);
+    else if (type === 'reactivate') res = await reactivateAccount(member.id);
 
     showToast({
       type: res.ok ? 'success' : 'error',

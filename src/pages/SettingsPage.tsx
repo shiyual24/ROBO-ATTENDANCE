@@ -17,8 +17,14 @@ import { useToast } from '../context/ToastContext.tsx';
 import type { ThemePreference } from '../types/models.ts';
 
 export const SettingsPage: React.FC = () => {
-  const { currentUser, notifications, updateNotifications, changePassword, logout } =
-    useApp();
+  const {
+    isLiveBackend,
+    currentUser,
+    notifications,
+    updateNotifications,
+    changePassword,
+    logout,
+  } = useApp();
   const { preference, resolvedTheme, setPreference } = useTheme();
   const { showToast } = useToast();
 
@@ -49,7 +55,7 @@ export const SettingsPage: React.FC = () => {
     });
   };
 
-  const handlePasswordSubmit = (e: React.FormEvent) => {
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPwdError('');
     if (newPwd.length < 8) {
@@ -60,7 +66,7 @@ export const SettingsPage: React.FC = () => {
       setPwdError('New passwords do not match.');
       return;
     }
-    const res = changePassword(currentPwd, newPwd);
+    const res = await changePassword(currentPwd, newPwd);
     if (!res.ok) {
       setPwdError(res.message);
       return;
@@ -131,7 +137,11 @@ export const SettingsPage: React.FC = () => {
               <Bell size={18} style={{ color: 'var(--accent)' }} />
               <div className="card-header-copy">
                 <h2>Notification Preferences</h2>
-                <p className="card-subtitle">Saved locally in browser storage</p>
+                <p className="card-subtitle">
+                  {isLiveBackend
+                    ? 'Saved to your account in Supabase'
+                    : 'Saved locally in browser storage'}
+                </p>
               </div>
             </div>
           </div>
@@ -316,11 +326,10 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-              Robotics Club Attendance Management System v{CLUB_CONFIG.appVersion}. This
-              frontend uses a temporary local preview service without storing passwords in
-              localStorage. Connect the backend API via{' '}
-              <code className="mono">VITE_API_BASE_URL</code> for live authentication and
-              Google Sheets synchronization.
+              Robotics Club Attendance Management System v{CLUB_CONFIG.appVersion}.{' '}
+              {isLiveBackend
+                ? 'Connected to Supabase Auth, PostgreSQL (with RLS), and Edge Functions.'
+                : 'Running in local preview mode without storing passwords in localStorage.'}
             </p>
             <div
               style={{

@@ -5,6 +5,8 @@ import {
   ExternalLink,
   FileSpreadsheet,
   Info,
+  Loader2,
+  RefreshCw,
   Table2,
 } from 'lucide-react';
 import { CLUB_CONFIG, formatMethod } from '../config/clubConfig.ts';
@@ -44,7 +46,15 @@ const MONTHS = [
 type MotherTab = 'attendance' | 'corrections';
 
 export const AttendanceExportPage: React.FC = () => {
-  const { members, records, correctionLogs } = useApp();
+  const {
+    isLiveBackend,
+    currentUser,
+    members,
+    records,
+    correctionLogs,
+    syncSheetsNow,
+    refreshWorkspace,
+  } = useApp();
   const { showToast } = useToast();
 
   const currentMonthKey = getCurrentMonthKey();
@@ -56,6 +66,34 @@ export const AttendanceExportPage: React.FC = () => {
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
   const [motherModalOpen, setMotherModalOpen] = useState(false);
   const [motherTab, setMotherTab] = useState<MotherTab>('attendance');
+  const [syncing, setSyncing] = useState(false);
+
+  const canSync = isLiveBackend && currentUser?.role === 'admin';
+
+  const handleSyncNow = async () => {
+    if (syncing || !canSync) return;
+    setSyncing(true);
+    try {
+      const res = await syncSheetsNow();
+      showToast({
+        type: res.ok ? 'success' : 'error',
+        title: res.ok ? 'Sheet sync complete' : 'Sheet sync failed',
+        message: res.message,
+      });
+      if (res.ok) {
+        await refreshWorkspace();
+      }
+    } catch (err) {
+      showToast({
+        type: 'error',
+        title: 'Sheet sync failed',
+        message:
+          err instanceof Error ? err.message : 'Unable to reach sync endpoint.',
+      });
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const selectedMonthKey = `${selectedYear}-${selectedMonth}`;
 
@@ -120,6 +158,26 @@ export const AttendanceExportPage: React.FC = () => {
           </p>
         </div>
         <div className="page-header-actions">
+          {canSync && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={syncing}
+              onClick={handleSyncNow}
+            >
+              {syncing ? (
+                <>
+                  <Loader2 size={16} className="spin" />
+                  Syncing...
+                </>
+              ) : (
+                <>
+                  <RefreshCw size={16} />
+                  Sync Now
+                </>
+              )}
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-secondary"

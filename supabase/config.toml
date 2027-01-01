@@ -1,0 +1,34 @@
+# ROBO-ATTENDANCE — Supabase Configuration
+# NOTE: No secrets, API keys, or service-role credentials belong in this file.
+# Docker/local Supabase stack is intentionally not used in this phase.
+
+project_id = "hldtogujsdxpilnrenmi"
+
+[api]
+enabled = true
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+enabled = true
+enable_signup = true
+minimum_password_length = 8
+
+[db]
+major_version = 17
+
+[functions.mark-attendance]
+verify_jwt = true
+
+[functions.manual-attendance]
+verify_jwt = true
+
+[functions.manage-member]
+verify_jwt = true
+
+[functions.attendance-config]
+verify_jwt = true
+
+[functions.sync-sheets]
+# Allows either X-Sync-Secret (scheduler) or verified Active Admin JWT checked inside handler
+verify_jwt = false

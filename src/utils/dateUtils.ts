@@ -64,6 +64,7 @@ export function formatSpreadsheetDate(isoDate: string): string {
 }
 
 export function formatDisplayDate(isoDate: string): string {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'Not set';
   const dt = parseIsoDate(isoDate);
   return dt.toLocaleDateString('en-GB', {
     timeZone: 'UTC',
@@ -124,6 +125,7 @@ export function getTimeGreeting(date: Date = new Date()): string {
 }
 
 export function formatTime24To12(hhmm: string): string {
+  if (!hhmm || !/^\d{2}:\d{2}/.test(hhmm)) return 'Not set';
   const [hStr, mStr] = hhmm.split(':');
   const h = Number(hStr ?? '0');
   const m = Number(mStr ?? '0');

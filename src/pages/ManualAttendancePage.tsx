@@ -79,7 +79,7 @@ export const ManualAttendancePage: React.FC = () => {
       .sort((a, b) => a.rollNumber.localeCompare(b.rollNumber));
   }, [members, search, branchFilter, yearFilter]);
 
-  const handleStatusClick = (member: MemberAccount, status: AttendanceStatus) => {
+  const handleStatusClick = async (member: MemberAccount, status: AttendanceStatus) => {
     if (selectedDate > todayIso) {
       showToast({
         type: 'error',
@@ -98,7 +98,7 @@ export const ManualAttendancePage: React.FC = () => {
     }
 
     // Ordinary new manual attendance: immediate save with no extra confirmation dialog
-    const res = setManualAttendance(member.id, selectedDate, status);
+    const res = await setManualAttendance(member.id, selectedDate, status);
     showToast({
       type: res.ok ? 'success' : 'error',
       title: res.ok ? 'Attendance saved' : 'Action failed',
@@ -106,10 +106,10 @@ export const ManualAttendancePage: React.FC = () => {
     });
   };
 
-  const confirmOverride = (e: React.FormEvent) => {
+  const confirmOverride = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!overrideDraft) return;
-    const res = setManualAttendance(
+    const res = await setManualAttendance(
       overrideDraft.member.id,
       selectedDate,
       overrideDraft.newStatus,

@@ -28,6 +28,7 @@ type AuthScreen = 'login' | 'register' | 'reset' | 'pending';
 
 export const AuthPages: React.FC = () => {
   const {
+    isLiveBackend,
     login,
     register,
     resetPassword,
@@ -89,19 +90,21 @@ export const AuthPages: React.FC = () => {
     setSubmitting(true);
     submitTimerRef.current = window.setTimeout(() => {
       submitTimerRef.current = null;
-      const result = login(loginEmail, loginPassword);
-      setSubmitting(false);
-      if (!result.ok) {
-        setLoginError(result.message);
-        return;
-      }
-      if (result.isPending) {
-        setScreen('pending');
-        showToast({ type: 'info', title: 'Approval pending', message: result.message });
-      } else {
-        showToast({ type: 'success', title: 'Signed in', message: result.message });
-      }
-    }, 150);
+      void (async () => {
+        const result = await login(loginEmail, loginPassword);
+        setSubmitting(false);
+        if (!result.ok) {
+          setLoginError(result.message);
+          return;
+        }
+        if (result.isPending) {
+          setScreen('pending');
+          showToast({ type: 'info', title: 'Approval pending', message: result.message });
+        } else {
+          showToast({ type: 'success', title: 'Signed in', message: result.message });
+        }
+      })();
+    }, 80);
   };
 
   const handleRegister = (e: React.FormEvent) => {
@@ -136,32 +139,34 @@ export const AuthPages: React.FC = () => {
     setSubmitting(true);
     submitTimerRef.current = window.setTimeout(() => {
       submitTimerRef.current = null;
-      const result = register({
-        name: regName,
-        email: regEmail,
-        password: regPassword,
-        rollNumber: regRoll,
-        branch: regBranch,
-        academicYear: regYear,
-        requestAdmin: eligibleForAdmin && requestAdmin,
-      });
-      setSubmitting(false);
-      if (!result.ok) {
-        setRegError(result.message);
-        return;
-      }
-      if (result.isPending) {
-        setScreen('pending');
-        showToast({ type: 'info', title: 'Request submitted', message: result.message });
-      } else {
-        showToast({ type: 'success', title: 'Account created', message: result.message });
-      }
-    }, 180);
+      void (async () => {
+        const result = await register({
+          name: regName,
+          email: regEmail,
+          password: regPassword,
+          rollNumber: regRoll,
+          branch: regBranch,
+          academicYear: regYear,
+          requestAdmin: eligibleForAdmin && requestAdmin,
+        });
+        setSubmitting(false);
+        if (!result.ok) {
+          setRegError(result.message);
+          return;
+        }
+        if (result.isPending) {
+          setScreen('pending');
+          showToast({ type: 'info', title: 'Request submitted', message: result.message });
+        } else {
+          showToast({ type: 'success', title: 'Account created', message: result.message });
+        }
+      })();
+    }, 80);
   };
 
-  const handleReset = (e: React.FormEvent) => {
+  const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = resetPassword(resetEmail);
+    const res = await resetPassword(resetEmail);
     setResetFeedback({ type: res.ok ? 'success' : 'error', text: res.message });
   };
 
@@ -298,8 +303,9 @@ export const AuthPages: React.FC = () => {
               </button>
             </p>
 
-            {/* Clearly labeled in-memory preview helper (no passwords in localStorage) */}
-            <div className="demo-accounts-box">
+            {/* Shown strictly in local preview mode (hidden when live Supabase is connected) */}
+            {!isLiveBackend && (
+              <div className="demo-accounts-box">
               <div
                 style={{
                   display: 'flex',
@@ -360,7 +366,8 @@ export const AuthPages: React.FC = () => {
                   <span className="badge badge-neutral">Deactivated</span>
                 </button>
               </div>
-            </div>
+              </div>
+            )}
           </section>
         )}
 

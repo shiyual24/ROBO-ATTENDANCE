@@ -6,4 +6,9 @@ dist-ssr
 .env
 .env.*
 !.env.example
+supabase/.temp
+supabase/.branches
+*.pem
+*.key
+service-account*.json
 .DS_Store

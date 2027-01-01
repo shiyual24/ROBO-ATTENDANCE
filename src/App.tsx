@@ -32,7 +32,19 @@ const RequireMember: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 };
 
 const AppRoutes: React.FC = () => {
-  const { currentUser } = useApp();
+  const { currentUser, authLoading } = useApp();
+
+  if (authLoading) {
+    return (
+      <div className="auth-shell">
+        <main className="auth-center">
+          <div className="card" style={{ padding: '24px 32px', textAlign: 'center' }}>
+            <p className="page-description">Checking session...</p>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (!currentUser) {
     return <AuthPages />;

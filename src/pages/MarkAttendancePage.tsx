@@ -38,7 +38,13 @@ type CheckState =
   | 'hours_closed';
 
 export const MarkAttendancePage: React.FC = () => {
-  const { currentUser, records, attendanceConfig, markGeofenceAttendance } = useApp();
+  const {
+    isLiveBackend,
+    currentUser,
+    records,
+    attendanceConfig,
+    markGeofenceAttendance,
+  } = useApp();
   const { showToast } = useToast();
 
   const todayIso = getTodayIsoDate();
@@ -57,9 +63,12 @@ export const MarkAttendancePage: React.FC = () => {
 
   if (!currentUser) return null;
 
-  const hoursLabel = `${formatTime24To12(attendanceConfig.openTime)} – ${formatTime24To12(
-    attendanceConfig.closeTime
-  )} IST`;
+  const hoursLabel =
+    attendanceConfig.openTime && attendanceConfig.closeTime
+      ? `${formatTime24To12(attendanceConfig.openTime)} – ${formatTime24To12(
+          attendanceConfig.closeTime
+        )} IST`
+      : 'Not configured yet';
 
   const handleMarkAttendance = async () => {
     if (todaysRecord) {
@@ -121,27 +130,37 @@ export const MarkAttendancePage: React.FC = () => {
     setState('checking');
     setMessage('Verifying club geofence...');
 
-    const inside = isWithinGeofence(loc.latitude, loc.longitude, attendanceConfig);
-    if (!inside) {
-      setState('denied');
-      setMessage(
-        'Attendance denied. You are outside the configured club geofence. Contact a Club Admin if you need assistance.'
-      );
-      showToast({
-        type: 'error',
-        title: 'Attendance denied',
-        message: 'Location check did not match the club geofence.',
-      });
-      return;
+    if (!isLiveBackend) {
+      const inside = isWithinGeofence(loc.latitude, loc.longitude, attendanceConfig);
+      if (!inside) {
+        setState('denied');
+        setMessage(
+          'Attendance denied. You are outside the configured club geofence. Contact a Club Admin if you need assistance.'
+        );
+        showToast({
+          type: 'error',
+          title: 'Attendance denied',
+          message: 'Location check did not match the club geofence.',
+        });
+        return;
+      }
     }
 
-    const result = markGeofenceAttendance(todayIso);
+    const result = await markGeofenceAttendance(todayIso, {
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+    });
     if (!result.ok) {
-      setState('denied');
+      setState(result.code === 'hours_closed' ? 'hours_closed' : 'denied');
       setMessage(result.message);
       showToast({
         type: 'error',
-        title: 'Attendance already recorded',
+        title:
+          result.code === 'duplicate'
+            ? 'Attendance already recorded'
+            : result.code === 'hours_closed'
+              ? 'Attendance hours closed'
+              : 'Attendance denied',
         message: result.message,
       });
       return;

@@ -20,13 +20,19 @@ import {
 } from '../utils/dateUtils.ts';
 
 export const AttendanceConfigPage: React.FC = () => {
-  const { attendanceConfig, updateAttendanceConfig } = useApp();
+  const { isLiveBackend, attendanceConfig, updateAttendanceConfig } = useApp();
   const { showToast } = useToast();
 
   const [locationName, setLocationName] = useState(attendanceConfig.locationName);
-  const [latitude, setLatitude] = useState(String(attendanceConfig.latitude));
-  const [longitude, setLongitude] = useState(String(attendanceConfig.longitude));
-  const [radiusMeters, setRadiusMeters] = useState(String(attendanceConfig.radiusMeters));
+  const [latitude, setLatitude] = useState(
+    attendanceConfig.coordinatesVerified ? String(attendanceConfig.latitude) : ''
+  );
+  const [longitude, setLongitude] = useState(
+    attendanceConfig.coordinatesVerified ? String(attendanceConfig.longitude) : ''
+  );
+  const [radiusMeters, setRadiusMeters] = useState(
+    attendanceConfig.radiusMeters > 0 ? String(attendanceConfig.radiusMeters) : ''
+  );
   const [openTime, setOpenTime] = useState(attendanceConfig.openTime);
   const [closeTime, setCloseTime] = useState(attendanceConfig.closeTime);
   const [enabled, setEnabled] = useState(attendanceConfig.enabled);
@@ -37,16 +43,22 @@ export const AttendanceConfigPage: React.FC = () => {
 
   useEffect(() => {
     setLocationName(attendanceConfig.locationName);
-    setLatitude(String(attendanceConfig.latitude));
-    setLongitude(String(attendanceConfig.longitude));
-    setRadiusMeters(String(attendanceConfig.radiusMeters));
+    setLatitude(
+      attendanceConfig.coordinatesVerified ? String(attendanceConfig.latitude) : ''
+    );
+    setLongitude(
+      attendanceConfig.coordinatesVerified ? String(attendanceConfig.longitude) : ''
+    );
+    setRadiusMeters(
+      attendanceConfig.radiusMeters > 0 ? String(attendanceConfig.radiusMeters) : ''
+    );
     setOpenTime(attendanceConfig.openTime);
     setCloseTime(attendanceConfig.closeTime);
     setEnabled(attendanceConfig.enabled);
     setTrackingStartDate(attendanceConfig.trackingStartDate);
   }, [attendanceConfig]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -67,7 +79,7 @@ export const AttendanceConfigPage: React.FC = () => {
       return;
     }
 
-    const res = updateAttendanceConfig(candidate);
+    const res = await updateAttendanceConfig(candidate);
     if (!res.ok) {
       setError(res.message);
       showToast({
@@ -317,26 +329,35 @@ export const AttendanceConfigPage: React.FC = () => {
               <div className="detail-item">
                 <span className="detail-label">Latitude</span>
                 <span className="detail-value tabular-nums">
-                  {attendanceConfig.latitude}
+                  {attendanceConfig.coordinatesVerified
+                    ? attendanceConfig.latitude
+                    : 'Not set'}
                 </span>
               </div>
               <div className="detail-item">
                 <span className="detail-label">Longitude</span>
                 <span className="detail-value tabular-nums">
-                  {attendanceConfig.longitude}
+                  {attendanceConfig.coordinatesVerified
+                    ? attendanceConfig.longitude
+                    : 'Not set'}
                 </span>
               </div>
               <div className="detail-item">
                 <span className="detail-label">Radius</span>
                 <span className="detail-value tabular-nums">
-                  {attendanceConfig.radiusMeters} m
+                  {attendanceConfig.radiusMeters > 0
+                    ? `${attendanceConfig.radiusMeters} m`
+                    : 'Not set'}
                 </span>
               </div>
               <div className="detail-item">
                 <span className="detail-label">Hours (IST)</span>
                 <span className="detail-value tabular-nums">
-                  {formatTime24To12(attendanceConfig.openTime)} –{' '}
-                  {formatTime24To12(attendanceConfig.closeTime)}
+                  {attendanceConfig.openTime && attendanceConfig.closeTime
+                    ? `${formatTime24To12(attendanceConfig.openTime)} – ${formatTime24To12(
+                        attendanceConfig.closeTime
+                      )}`
+                    : 'Not set'}
                 </span>
               </div>
               <div className="detail-item" style={{ gridColumn: '1 / -1' }}>
@@ -368,10 +389,9 @@ export const AttendanceConfigPage: React.FC = () => {
           <div className="callout">
             <Info size={16} style={{ color: 'var(--text-muted)' }} />
             <div style={{ color: 'var(--text-secondary)' }}>
-              In production, these coordinates, radius, and attendance hours are stored
-              exclusively in the backend database (never in Google Sheets) and validated
-              server-side for every attendance request. This preview saves changes to local
-              browser storage.
+              {isLiveBackend
+                ? 'Coordinates, radius, and attendance hours are stored exclusively in PostgreSQL (never in Google Sheets) and validated server-side for every attendance request.'
+                : 'In production, these coordinates, radius, and attendance hours are stored exclusively in the backend database (never in Google Sheets). This preview saves changes to local browser storage.'}
             </div>
           </div>
         </div>
